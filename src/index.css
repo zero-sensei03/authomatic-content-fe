@@ -1,0 +1,203 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+@import "tailwindcss";
+@plugin './hero.ts';
+
+@source "../node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}";
+@custom-variant dark (&:is(.dark *));
+
+/* ================================
+   LIGHT MODE
+================================ */
+:root {
+  color-scheme: light;
+
+  --bg-background: #F8F7FC;
+  --bg-surface: #FFFFFF;
+  --bg-surface-hover: #F3F1FA;
+  --bg-sidebar: #FFFFFF;
+
+  --text-foreground: #19172A;
+  --text-muted: #77758B;
+  --text-subtle: #A5A2B5;
+
+  --color-primary: #7B1F2D;
+  --color-primary-hover: #9c3e4c;
+  --color-primary-fg: #FFFFFF;
+  --color-primary-soft: #EEEBFF;
+
+  --color-secondary: #A5A0C8;
+  --color-secondary-fg: #FFFFFF;
+
+  --color-accent: #8B5CF6;
+  --color-accent-soft: #F1EAFE;
+
+  --border-default: #E9E6F1;
+  --border-strong: #D9D4E7;
+
+  --color-danger: #E05260;
+  --color-danger-soft: #FDECEE;
+
+  --color-success: #159D83;
+  --color-success-soft: #E5F6F1;
+
+  --color-warning: #D99A32;
+  --color-warning-soft: #FFF5E2;
+
+  --color-info: #4285D4;
+  --color-info-soft: #EAF3FF;
+
+  --color-purple: #8B5CF6;
+  --color-purple-soft: #F1EAFE;
+
+  /* Sidebar - Light Mode */
+  --bg-sidebar: #FFFFFF;
+  --bg-sidebar-hover: #F8F5FA;
+  --bg-sidebar-active: #F3E8EB;
+
+  --text-sidebar: #77758B;
+  --text-sidebar-foreground: #19172A;
+  --text-sidebar-active: #7B1F2D;
+
+  --color-sidebar-icon: #9290A4;
+  --color-sidebar-icon-active: #7B1F2D;
+
+  --border-sidebar: #E9E6F1;
+}
+
+/* ================================
+   DARK MODE
+================================ */
+.dark {
+  color-scheme: dark;
+
+  --bg-background: #11101A;
+  --bg-surface: #1B1927;
+  --bg-surface-hover: #262335;
+  --bg-sidebar: #171522;
+
+  --text-foreground: #F4F2FC;
+  --text-muted: #A5A1B8;
+  --text-subtle: #77738C;
+
+  --color-primary: #D6AE68;
+  --color-primary-hover: #9c8257;
+  --color-primary-fg: #171323;
+  --color-primary-soft: #30294E;
+
+  --color-secondary: #302D40;
+  --color-secondary-fg: #EAE7F5;
+
+  --color-accent: #B49AFF;
+  --color-accent-soft: #342849;
+
+  --border-default: #302D40;
+  --border-strong: #454057;
+
+  --color-danger: #FF737F;
+  --color-danger-soft: #44272F;
+
+  --color-success: #40C9A6;
+  --color-success-soft: #1E3936;
+
+  --color-warning: #F1BD62;
+  --color-warning-soft: #403422;
+
+  --color-info: #70AEF5;
+  --color-info-soft: #24364E;
+
+  --color-purple: #B49AFF;
+  --color-purple-soft: #342849;
+
+  /* Sidebar - Dark Mode */
+  --bg-sidebar: #171522;
+  --bg-sidebar-hover: #262335;
+  --bg-sidebar-active: #34242F;
+
+  --text-sidebar: #A5A1B8;
+  --text-sidebar-foreground: #F4F2FC;
+  --text-sidebar-active: #D6AE68;
+
+  --color-sidebar-icon: #A5A1B8;
+  --color-sidebar-icon-active: #D6AE68;
+
+  --border-sidebar: #302D40;
+}
+
+/* ================================
+   TAILWIND THEME
+================================ */
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+
+  --color-background: var(--bg-background);
+  --color-surface: var(--bg-surface);
+  --color-surface-hover: var(--bg-surface-hover);
+  --color-sidebar: var(--bg-sidebar);
+
+  --color-foreground: var(--text-foreground);
+  --color-muted: var(--text-muted);
+  --color-subtle: var(--text-subtle);
+
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-foreground: var(--color-primary-fg);
+  --color-primary-soft: var(--color-primary-soft);
+
+  --color-secondary: var(--color-secondary);
+  --color-secondary-foreground: var(--color-secondary-fg);
+
+  --color-accent: var(--color-accent);
+  --color-accent-soft: var(--color-accent-soft);
+
+  --color-border: var(--border-default);
+  --color-border-strong: var(--border-strong);
+
+  --color-danger: var(--color-danger);
+  --color-danger-soft: var(--color-danger-soft);
+
+  --color-success: var(--color-success);
+  --color-success-soft: var(--color-success-soft);
+
+  --color-warning: var(--color-warning);
+  --color-warning-soft: var(--color-warning-soft);
+
+  --color-info: var(--color-info);
+  --color-info-soft: var(--color-info-soft);
+
+  --color-purple: var(--color-purple);
+  --color-purple-soft: var(--color-purple-soft);
+
+  /* Sidebar Theme */
+  --color-sidebar: var(--bg-sidebar);
+  --color-sidebar-hover: var(--bg-sidebar-hover);
+  --color-sidebar-active: var(--bg-sidebar-active);
+
+  --color-sidebar-foreground: var(--text-sidebar-foreground);
+  --color-sidebar-muted: var(--text-sidebar);
+  --color-sidebar-active-foreground: var(--text-sidebar-active);
+
+  --color-sidebar-icon: var(--color-sidebar-icon);
+  --color-sidebar-icon-active: var(--color-sidebar-icon-active);
+
+  --color-sidebar-border: var(--border-sidebar);
+}
+
+/* ================================
+   BASE STYLING
+================================ */
+@layer base {
+  body {
+    background-color: var(--bg-background);
+    color: var(--text-foreground);
+    font-family: var(--font-sans);
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  * {
+    border-color: var(--border-default);
+  }
+}
