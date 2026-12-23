@@ -14,6 +14,8 @@ interface AuthStoreInterface {
     isRemember: boolean;
 
     createStorage: (value: SignInRes, remember: boolean) => void;
+    updateUserData: (value: SignInRes) => void;
+    updateCsrfToken: (csrf: string) => void;
     deleteStorage: () => void;
 }
 
@@ -24,6 +26,17 @@ const useAuthStore = create<AuthStoreInterface>()(
             csrftoken: null,
             permissions: [],
             isRemember: false,
+
+            updateUserData: (value) =>
+                set({
+                    user: value.user,
+                    permissions: value.permissions,
+                }),
+
+            updateCsrfToken: (value) =>
+                set({
+                    csrftoken: value,
+                }),
 
             createStorage: (value, remember = false) =>
                 set({

@@ -1,4 +1,5 @@
 
+import { Spinner } from "@heroui/react"
 import {
     tableFeatures,
     useTable,
@@ -11,6 +12,7 @@ interface DatatableProps<TData extends RowData> {
     data: TData[]
     columns: ColumnDef<typeof datatableFeatures, TData, unknown>[]
     isLoading?: boolean
+    isFetching?: boolean
     emptyMessage?: string
 }
 
@@ -18,7 +20,8 @@ export function Datatable<TData extends RowData>({
     data,
     columns,
     isLoading = false,
-    emptyMessage = "Tidak ada data.",
+    isFetching = false,
+    emptyMessage = "No data found.",
 }: DatatableProps<TData>) {
     const table = useTable({
         features: datatableFeatures,
@@ -29,7 +32,13 @@ export function Datatable<TData extends RowData>({
     const columnCount = table.getAllLeafColumns().length
 
     return (
-        <div className="w-full overflow-x-auto rounded-xl border border-sidebar-border">
+        <div className="w-full overflow-x-auto rounded-xl border border-sidebar-border relative">
+            {isFetching && (
+                <div className="w-full h-full flex items-center justify-center absolute bg-black/5 flex-col italic gap-2 text-xs">
+                    <Spinner />
+                    Loading data...
+                </div>
+            )}
             <table className="w-full border-collapse text-left bg-surface">
                 <thead className="bg-background">
                     {table.getHeaderGroups().map((headerGroup) => (
@@ -56,9 +65,9 @@ export function Datatable<TData extends RowData>({
                         <tr>
                             <td
                                 colSpan={columnCount || 1}
-                                className="px-4 py-10 text-center text-sm text-sidebar-muted"
+                                className="px-4 py-10 text-center md:text-sm text-xs text-sidebar-muted"
                             >
-                                Memuat data...
+                                Loading data...
                             </td>
                         </tr>
                     ) : table.getRowModel().rows.length > 0 ? (
@@ -70,7 +79,7 @@ export function Datatable<TData extends RowData>({
                                 {row.getAllCells().map((cell) => (
                                     <td
                                         key={cell.id}
-                                        className="whitespace-nowrap px-4 py-3 text-sm text-sidebar-foreground"
+                                        className="whitespace-nowrap px-4 py-3 md:text-sm text-xs text-sidebar-foreground"
                                     >
                                         <table.FlexRender cell={cell} />
                                     </td>
@@ -81,7 +90,7 @@ export function Datatable<TData extends RowData>({
                         <tr>
                             <td
                                 colSpan={columnCount || 1}
-                                className="px-4 py-10 text-center text-sm text-sidebar-muted"
+                                className="px-4 py-10 text-center md:text-sm text-xs text-sidebar-muted"
                             >
                                 {emptyMessage}
                             </td>

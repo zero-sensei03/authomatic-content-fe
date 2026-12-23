@@ -28,7 +28,7 @@ const PanelLayout = () => {
                     onClick={toggleSidebar}
                 />
                 <Navbar />
-                <div className="sm:pt-20 pt-18 sm:px-4 px-2 sm:pb-4 pb-2">
+                <div className="sm:pt-24 pt-18 sm:px-8 px-2 sm:pb-8 pb-2">
                     <Outlet />
                 </div>
             </main>
